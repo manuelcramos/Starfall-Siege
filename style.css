@@ -1,0 +1,224 @@
+/* Reset básico para quitar márgenes y padding por defecto */
+* {
+  margin: 0;          /* Elimina margen por defecto de todos los elementos */
+  padding: 0;         /* Elimina padding por defecto de todos los elementos */
+  box-sizing: border-box; /* Hace que el ancho y alto incluyan padding y borde */
+}
+
+/* Estilo del cuerpo de la página */
+body {
+  background-color: #000; /* Fondo negro */
+  font-family: 'Press Start 2P', cursive; /* Fuente estilo retro pixel */
+  color: white;           /* Texto blanco */
+  overflow: hidden;       /* Evita que aparezca scroll */
+  height: 100vh;          /* Altura igual a la ventana visible del navegador */
+}
+
+/* Contenedor principal del juego */
+.container {
+  max-width: 600px;       /* Ancho máximo del contenedor */
+  margin: 0 auto;         /* Centra horizontalmente */
+  padding: 10px;          /* Espacio interno de 10px */
+  position: relative;     /* Posicionamiento relativo para elementos hijos */
+}
+
+/* Título del juego */
+.title {
+  text-align: center;     /* Centra el texto horizontalmente */
+  font-size: 2rem;        /* Tamaño de fuente grande */
+  color: #0f0;            /* Color verde neón */
+  text-shadow: 2px 2px 0 #000; /* Sombra negra para efecto retro */
+  margin-bottom: 10px;    /* Separación inferior */
+}
+
+/* HUD con puntuación, nivel y vidas */
+.hud {
+  display: flex;                  /* Flexbox para alinear elementos horizontalmente */
+  justify-content: space-around;  /* Espacio igual entre elementos */
+  margin-bottom: 10px;            /* Separación inferior */
+  font-size: 14px;                /* Tamaño de letra pequeño */
+  background: rgba(0, 0, 0, 0.6); /* Fondo semitransparente negro */
+  padding: 8px;                   /* Espacio interno */
+  border: 2px solid #0f0;         /* Borde verde */
+  border-radius: 8px;             /* Bordes redondeados */
+}
+
+/* Mensajes centrales tipo "GAME OVER", "READY?" */
+.message {
+  text-align: center;  /* Centra el texto */
+  font-size: 1.2rem;   /* Tamaño de fuente moderado */
+  margin-bottom: 10px; /* Separación inferior */
+  height: 30px;        /* Altura fija para que el mensaje no mueva otros elementos */
+}
+
+/* Área donde se desarrolla el juego */
+.game-area {
+  width: 100%;                               /* Ancho completo del contenedor padre */
+  height: 600px;                             /* Altura del área de juego */
+  background: url('assets/stars.gif') repeat; /* Fondo animado de estrellas */
+  background-size: cover;                     /* Ajusta la imagen al tamaño del contenedor */
+  border: 3px solid #0f0;                    /* Borde verde */
+  border-radius: 12px;                        /* Bordes redondeados */
+  position: relative;                          /* Posicionamiento relativo para los enemigos y jugador */
+  overflow: hidden;                            /* Oculta elementos que salgan del área */
+}
+
+/* Nave del jugador */
+.player {
+  width: 50px;                     /* Ancho de la nave */
+  height: 50px;                    /* Alto de la nave */
+  position: absolute;               /* Posicionamiento absoluto dentro del área de juego */
+  bottom: 10px;                     /* Pegada 10px del borde inferior */
+  left: 50%;                        /* Centrada horizontalmente */
+  transform: translateX(-50%);      /* Ajuste para centrar exactamente (mitad de ancho hacia atrás) */
+  background-image: url('nave.png'); /* Imagen de la nave */
+  background-size: cover;            /* Ajusta imagen al tamaño del contenedor */
+  z-index: 10;                       /* Por encima de algunos elementos pero debajo de balas */
+}
+
+/* Enemigos - fantasmas */
+.enemy {
+  width: 40px;                  /* Ancho del enemigo */
+  height: 40px;                 /* Alto del enemigo */
+  position: absolute;           /* Posicionamiento absoluto dentro del área de juego */
+  background-size: cover;       /* Ajusta la imagen del enemigo */
+  border: 1px solid transparent; /* Borde invisible, se puede usar para debugging */
+}
+
+/* Colores / sprites de enemigos */
+.enemy-amarillo { background-image: url('fantasma-amarillo.PNG'); }
+.enemy-azul { background-image: url('fantasma-azul.png'); }
+.enemy-rojo { background-image: url('fantasma-rojo.png'); }
+.enemy-violeta { background-image: url('fantasma-violeta.png'); }
+
+/* Balas del jugador - verde para diferenciarlas */
+.bullet {
+  width: 5px;                  /* Ancho de la bala */
+  height: 15px;                /* Alto de la bala */
+  background-color: lime;      /* Verde brillante */
+  position: absolute;          /* Posicionamiento absoluto */
+  z-index: 20;                 /* Por encima de jugador y enemigos */
+  border-radius: 2px;          /* Bordes ligeramente redondeados */
+}
+
+/* Balas enemigas - rojas */
+.enemy-bullet {
+  position: absolute;          /* Posicionamiento absoluto */
+  width: 5px;                  /* Ancho */
+  height: 15px;                /* Alto */
+  background-color: red;       /* Rojo */
+  border-radius: 2px;          /* Bordes redondeados */
+  z-index: 15;                 /* Por debajo del jugador, pero encima de fondo */
+}
+
+/* Botón para controlar música */
+.music-button {
+  position: fixed;            /* Siempre visible, no se mueve con scroll */
+  top: 10px;                  /* Pegado 10px del borde superior */
+  right: 10px;                /* Pegado 10px del borde derecho */
+  background-color: #111;     /* Fondo oscuro */
+  color: #0f0;                /* Texto verde */
+  border: 2px solid #0f0;     /* Borde verde */
+  border-radius: 8px;          /* Bordes redondeados */
+  padding: 8px 12px;          /* Espacio interno */
+  cursor: pointer;            /* Cursor puntero al pasar encima */
+  font-size: 0.9rem;          /* Tamaño de fuente pequeño */
+  z-index: 100;               /* Por encima de la mayoría de elementos */
+}
+
+/* Pantalla inicial con selección de dificultad */
+.screen {
+  position: fixed;            /* Siempre visible sobre el juego */
+  top: 50%;                   /* Centrado vertical */
+  left: 50%;                  /* Centrado horizontal */
+  transform: translate(-50%, -50%); /* Ajuste para centrar exactamente */
+  background-color: rgba(0,0,0,0.85); /* Fondo negro semitransparente */
+  padding: 30px 40px;          /* Espacio interno */
+  border: 3px solid #0f0;      /* Borde verde */
+  border-radius: 12px;          /* Bordes redondeados */
+  text-align: center;           /* Texto centrado */
+  z-index: 200;                 /* Por encima de todo */
+}
+
+/* Botones de dificultad */
+.difficulty-btn {
+  background-color: #0f0;      /* Fondo verde */
+  color: #000;                 /* Texto negro */
+  border: none;                /* Sin borde adicional */
+  padding: 12px 20px;          /* Espacio interno */
+  margin: 10px;                /* Separación entre botones */
+  font-size: 1rem;             /* Tamaño de letra normal */
+  font-weight: bold;           /* Negrita */
+  border-radius: 10px;         /* Bordes redondeados */
+  cursor: pointer;             /* Cursor puntero al pasar encima */
+  transition: background-color 0.3s ease; /* Transición suave al cambiar color */
+}
+
+/* Efecto hover en botones de dificultad */
+.difficulty-btn:hover {
+  background-color: #0c0;      /* Fondo verde más oscuro al pasar mouse */
+}
+
+/* Controles táctiles */
+.controls {
+  position: fixed;          /* Siempre visibles */
+  bottom: 20px;             /* Pegados abajo */
+  left: 50%;                /* Centrado horizontalmente */
+  transform: translateX(-50%); /* Ajuste para centrar */
+  display: flex;            /* Contenedor flexible para alinear botones */
+  justify-content: center;  /* Centra los botones dentro del contenedor */
+  gap: 20px;                /* Separación entre botones */
+  z-index: 150;             /* Por encima de la mayoría de elementos */
+}
+
+/* Botones de los controles táctiles */
+.control-btn {
+  background: #111;         /* Fondo oscuro */
+  color: #0f0;              /* Texto verde */
+  font-size: 2rem;          /* Tamaño grande */
+  border: 2px solid #0f0;   /* Borde verde */
+  border-radius: 12px;      /* Bordes redondeados */
+  padding: 15px;            /* Espacio interno */
+  min-width: 70px;          /* Ancho mínimo */
+  cursor: pointer;          /* Cursor puntero */
+}
+
+/* Efecto al presionar botón */
+.control-btn:active {
+  background: #0f0;         /* Fondo verde */
+  color: #111;              /* Texto oscuro */
+}
+
+/* Solo mostrar controles en móviles */
+@media (min-width: 641px) {
+  .controls {
+    display: none;          /* Oculta controles si pantalla mayor a 640px */
+  }
+}
+
+/* Ajustes para pantallas pequeñas (móvil/tablet) */
+@media (max-width: 640px) {
+  .game-area {
+    height: 450px;           /* Área de juego más pequeña */
+  }
+  .player {
+    width: 40px;             /* Nave más pequeña */
+    height: 40px;
+  }
+  .enemy {
+    width: 30px;             /* Enemigos más pequeños */
+    height: 30px;
+  }
+}
+
+/* Footer */
+.footer {
+  text-align: center;       /* Centrado */
+  font-size: 0.8rem;        /* Tamaño pequeño */
+  color: #0f0;              /* Color verde */
+  padding: 10px 0;          /* Espacio interno arriba y abajo */
+  border-top: 1px solid #0f0; /* Línea superior */
+  margin-top: 20px;         /* Separación superior */
+}
+
+
